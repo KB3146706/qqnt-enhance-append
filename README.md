@@ -37,14 +37,13 @@ main 分支是 **SnowLora 版**：由 SnowLora 外部注入，不修改 QQ 安�
 
 ## 安装
 
-QQ 增强只从本仓库发布，不在 SnowLora 插件索引里，设置页的「可安装插件」里不会出现它，也不会在线提示更新。
+QQ 增强可在 SnowLora 插件市场单独安装。需要 SnowLora 0.3.0 或更高版本。
 
-1. 在本仓库 [Releases](https://github.com/LilycleHeart/qqnt-enhance/releases) 下载 `qq-enhance-<版本>.zip`（tag 形如 `v1.3.0+snowlora.2`）；
-2. 打开 QQ 设置 → SnowLora，点「从本地安装」，选这个 zip，确认后安装。
+1. 打开「QQ 设置 → SnowLora」，点击「刷新插件市场」。
+2. 首次安装时，在「插件市场」搜索「QQ 增强」并点击「安装」。已安装旧版时，在「已安装」找到「QQ 增强」并点击「更新」。
+3. 重启 QQ，在「QQ 设置 → QQ 增强」管理功能和表情。更新会保留原有偏好。
 
-以后更新也是同样的步骤：下载新版 zip，再「从本地安装」一次，会替换旧版本并保留你的开关设置。
-
-装完重启 QQ，QQ 设置窗左侧出现「QQ 增强」即加载成功。
+也可以从 [GitHub Releases](https://github.com/LilycleHeart/qqnt-enhance/releases/latest) 下载 `qq-enhance-<版本>.zip`，在「QQ 设置 → SnowLora → 从本地安装」选择该文件。请使用发布附件中的插件 ZIP。
 
 手动放置（开发者）：把本仓库文件复制到 SnowLora 目录下的 `assets/qq-enhance/`，确认 `snowlora-plugin.json` 里的规则分别是 `script: main.js` 和 `script: settings-hook.js`，然后重启 QQ。
 
@@ -142,13 +141,13 @@ python build.py <qq-enhance LiteLoader 版目录>
 ## 发布
 
 ```bash
-node <snowlora-plugins>/tools/pack-plugin.mjs . --repo LilycleHeart/qqnt-enhance
+node <snowlora-plugins>/tools/pack-plugin.mjs <插件暂存目录> --repo LilycleHeart/qqnt-enhance
 gh release create "v<版本>" --repo LilycleHeart/qqnt-enhance "dist/qq-enhance-<版本>.zip"
 ```
 
 这里**不需要** `--latest=false`：本仓库没有 LiteLoader 一键安装器，`releases/latest` 没有别的用途，SnowLora 版就是这个仓库的最新 release。
 
-本插件不进 SnowLora 插件索引，发完 release 就结束了，打包产生的 `dist/*.index-entry.json` 不用提交。打包规范见 [SnowLuma/snowlora-plugins](https://github.com/SnowLuma/snowlora-plugins) 的 `docs/`。
+暂存目录只放根目录的运行脚本、`tg-convert.py`、`snowlora-plugin.json` 和 `README.md`。发布后将打包工具生成的 `dist/*.index-entry.json` 同步到[套件索引](https://github.com/LilycleHeart/snowlora-plugins)和 [SnowLuma 索引](https://github.com/SnowLuma/snowlora-plugins)，按各仓库的上架说明校验公开下载地址、文件大小与 SHA-256。
 
 ## 风险提示
 

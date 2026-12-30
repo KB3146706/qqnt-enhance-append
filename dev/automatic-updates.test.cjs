@@ -64,6 +64,12 @@ async function boot(stored = {}) {
   return { methods, push, wc, sent, logs, writes };
 }
 
+test('startup logs the version advertised to the SnowLora plugin market', async () => {
+  const { logs } = await boot();
+  const { version } = require('../snowlora-plugin.json');
+  assert(logs.some(line => line.includes('main loaded | build=' + version + ' |')));
+});
+
 test('starts without a global electron; old settings never opt the user in', async () => {
   for (const old of [{}, { noUpdate: true }, { pauseAutoUpdate: 'true' }]) {
     const { methods, push, writes } = await boot(old);
